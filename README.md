@@ -145,17 +145,4 @@ curl -X POST http://127.0.0.1:8000/api/research \
   -d '{"company_name":"Anthropic","recipient_email":"you@example.com"}'
 ```
 
-## Things worth mentioning in an interview
 
-- **202 + BackgroundTasks over sync response**: search + LLM latency (~15s+)
-  shouldn't block the HTTP request; the client polls or checks the DB/email
-  for the result instead.
-- **Graceful degradation at every I/O boundary**: search, LLM, DB, and SMTP
-  calls are each independently fault-isolated — a failure in one doesn't
-  cascade or crash the process, it just marks that job `failed` with a
-  reason.
-- **Idempotent schema bootstrap**: `CREATE TABLE IF NOT EXISTS` run on every
-  startup makes local dev (and redeploys) require zero manual DB setup steps.
-- **Dev/prod parity without infra**: the console/file email fallback means
-  the exact same code path (Jinja2 render → HTML) runs in dev and prod; only
-  the delivery mechanism swaps.
