@@ -10,10 +10,10 @@ fastapi==0.115.6
 uvicorn[standard]==0.34.0
 
 # --- Database ---
-psycopg2-binary==2.9.10
+psycopg2-binary==2.9.12
 
 # --- Data validation ---
-pydantic==2.10.4
+pydantic[email]==2.13.4
 pydantic-settings==2.7.1
 
 # --- External tools ---
